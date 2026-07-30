@@ -109,7 +109,11 @@ your own report — it is more likely to be a dropped thread than a decision.
 Stated plainly so you can calibrate:
 
 - Dependabot security updates: **enabled**
-- Secret scanning: **not yet enabled on all repositories**
+- Secret scanning: **enabled on every public repository**, with push protection
+  everywhere except `benchmark` — that repository holds deliberately vulnerable
+  code, including injection payloads that pattern-match credentials, so it reports
+  rather than blocks. Zero open alerts across the organisation at the time of
+  writing.
 - Independent audit: **none**
 - Signed releases: not yet; PyPI publishing uses OIDC Trusted Publishing, so no
   long-lived API token exists to steal
