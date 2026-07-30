@@ -108,12 +108,19 @@ your own report — it is more likely to be a dropped thread than a decision.
 
 Stated plainly so you can calibrate:
 
-- Dependabot security updates: **enabled**
-- Secret scanning: **enabled on every public repository**, with push protection
-  everywhere except `benchmark` — that repository holds deliberately vulnerable
-  code, including injection payloads that pattern-match credentials, so it reports
-  rather than blocks. Zero open alerts across the organisation at the time of
-  writing.
+- Dependabot alerts and security updates: **enabled on every public repository.**
+  Note that `benchmark` declares **no dependency manifests at all** — its
+  vulnerable samples are self-contained source files, and the one that needs a
+  vulnerable library expects you to supply the jar yourself. Dependabot therefore
+  has nothing to analyse there; it is enabled so that a manifest added later is
+  covered from the start, not because it is currently doing anything.
+- Secret scanning: **enabled on every public repository.** Push protection is
+  enabled everywhere except `benchmark`, which holds deliberately vulnerable code
+  including injection payloads that pattern-match credential formats — it reports
+  rather than blocks, because blocking pushes of intentionally suspicious content
+  would defeat the repository's purpose.
+- Open alerts across the organisation at the time of writing: **zero**, both secret
+  scanning and Dependabot.
 - Independent audit: **none**
 - Signed releases: not yet; PyPI publishing uses OIDC Trusted Publishing, so no
   long-lived API token exists to steal
